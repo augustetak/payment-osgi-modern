@@ -1,0 +1,15 @@
+Bundle-Name: payment-repository
+Bundle-SymbolicName: com.ep.payments.repository
+Bundle-Version: ${project.version}
+
+# Export repository and model packages
+Export-Package: com.ep.payments.repository, com.ep.payments.repository.model
+
+# Do not declare private packages explicitly (let bnd compute them)
+#Private-Package: com.ep.payments.repository.model
+
+# Import automatic dependencies
+Import-Package: *
+
+# Enable DS component generation from annotations
+-dsannotations: *

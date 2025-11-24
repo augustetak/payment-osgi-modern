@@ -1,0 +1,8 @@
+Bundle-Name: payment-rest
+Bundle-SymbolicName: com.ep.payments.rest
+Bundle-Version: ${project.version}
+
+Export-Package: com.ep.payments.rest
+Private-Package: com.ep.payments.rest.*
+Import-Package: *
+-dsannotations: *

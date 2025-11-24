@@ -1,0 +1,6 @@
+Bundle-Name: payment-api
+Bundle-SymbolicName: com.ep.payments.api
+
+Export-Package: com.ep.payments.api.*
+Import-Package: *
+-dsannotations: *

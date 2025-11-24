@@ -1,0 +1,10 @@
+Bundle-Name: payment-service
+Bundle-SymbolicName: com.ep.payments.service
+Bundle-Version: ${project.version}
+
+Export-Package: com.ep.payments.service
+
+Private-Package: com.ep.payments.service.*
+Import-Package: *
+-dsannotations: *
+

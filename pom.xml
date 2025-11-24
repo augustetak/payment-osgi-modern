@@ -1,0 +1,169 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.ep.payments</groupId>
+	<artifactId>payment-osgi-parent</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+
+	<modules>
+		<module>payment-api</module>
+		<module>payment-repository</module>
+		<module>payment-service</module>
+		<module>payment-rest</module>
+		<module>payment-features</module>
+	</modules>
+
+	<properties>
+		<java.version>21</java.version>
+		<maven.compiler.source>${java.version}</maven.compiler.source>
+		<maven.compiler.target>${java.version}</maven.compiler.target>
+
+		<!-- Versions centralisées -->
+		<mapstruct.version>1.6.0</mapstruct.version>
+		<lombok.version>1.18.30</lombok.version>
+		<osgi.annotations.version>1.5.0</osgi.annotations.version>
+		<postgres.version>42.7.4</postgres.version>
+		<jakarta.rs.version>3.1.0</jakarta.rs.version>
+		<bnd.version>6.4.0</bnd.version>
+
+		<!-- project-wide encoding -->
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+		<!-- Per-module versions (Option A) -->
+		<payment-api.version>1.0.0</payment-api.version>
+		<payment-repository.version>1.0.0</payment-repository.version>
+		<payment-service.version>1.0.1</payment-service.version>
+		<payment-rest.version>1.0.2</payment-rest.version>
+		<payment-features.version>1.0.0</payment-features.version>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- OSGi -->
+			<dependency>
+				<groupId>org.osgi</groupId>
+				<artifactId>org.osgi.service.component.annotations</artifactId>
+				<version>${osgi.annotations.version}</version>
+			</dependency>
+
+			<!-- PostgreSQL -->
+			<dependency>
+				<groupId>org.postgresql</groupId>
+				<artifactId>postgresql</artifactId>
+				<version>${postgres.version}</version>
+			</dependency>
+
+			<!-- MapStruct -->
+			<dependency>
+				<groupId>org.mapstruct</groupId>
+				<artifactId>mapstruct</artifactId>
+				<version>${mapstruct.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.mapstruct</groupId>
+				<artifactId>mapstruct-processor</artifactId>
+				<version>${mapstruct.version}</version>
+			</dependency>
+
+			<!-- Lombok -->
+			<dependency>
+				<groupId>org.projectlombok</groupId>
+				<artifactId>lombok</artifactId>
+				<version>${lombok.version}</version>
+			</dependency>
+
+			<!-- JAX-RS -->
+			<dependency>
+				<groupId>jakarta.ws.rs</groupId>
+				<artifactId>jakarta.ws.rs-api</artifactId>
+				<version>${jakarta.rs.version}</version>
+			</dependency>
+
+			<!-- Module versions (referencing per-module properties) -->
+			<dependency>
+				<groupId>com.ep.payments</groupId>
+				<artifactId>payment-api</artifactId>
+				<version>${payment-api.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.ep.payments</groupId>
+				<artifactId>payment-repository</artifactId>
+				<version>${payment-repository.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.ep.payments</groupId>
+				<artifactId>payment-service</artifactId>
+				<version>${payment-service.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.ep.payments</groupId>
+				<artifactId>payment-rest</artifactId>
+				<version>${payment-rest.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.ep.payments</groupId>
+				<artifactId>payment-features</artifactId>
+				<version>${payment-features.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<!-- Maven Compiler -->
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>3.11.0</version>
+					<configuration>
+						<source>${java.version}</source>
+						<target>${java.version}</target>
+						<annotationProcessorPaths>
+							<path>
+								<groupId>org.projectlombok</groupId>
+								<artifactId>lombok</artifactId>
+								<version>${lombok.version}</version>
+							</path>
+							<path>
+								<groupId>org.mapstruct</groupId>
+								<artifactId>mapstruct-processor</artifactId>
+								<version>${mapstruct.version}</version>
+							</path>
+						</annotationProcessorPaths>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.felix</groupId>
+					<artifactId>maven-bundle-plugin</artifactId>
+					<version>5.1.2</version>
+
+					<extensions>true</extensions>
+
+					<configuration>
+						<!-- BND lit automatiquement les dépendances Maven -->
+						<exportScr>true</exportScr>
+					</configuration>
+				</plugin>
+
+				<!-- BND pour OSGi -->
+				<plugin>
+					<groupId>biz.aQute.bnd</groupId>
+					<artifactId>bnd-maven-plugin</artifactId>
+					<version>${bnd.version}</version>
+					<executions>
+						<execution>
+							<goals>
+								<goal>bnd-process</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+</project>

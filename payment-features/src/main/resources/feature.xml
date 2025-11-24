@@ -1,0 +1,8 @@
+<features name="payment-features" xmlns="http://karaf.apache.org/xmlns/features/v1.4.0">
+  <feature name="payment" version="1.0.0">
+    <bundle>mvn:com.ep.payments/payment-api/1.0.0</bundle>
+    <bundle>mvn:com.ep.payments/payment-repository/1.0.0</bundle>
+    <bundle>mvn:com.ep.payments/payment-service/1.0.0</bundle>
+    <bundle>mvn:com.ep.payments/payment-rest/1.0.0</bundle>
+  </feature>
+</features>

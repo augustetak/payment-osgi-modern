@@ -1,0 +1,22 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.ep.payments</groupId>
+    <artifactId>payment-osgi-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+
+  <version>1.0.0</version>
+  <artifactId>payment-features</artifactId>
+  <packaging>pom</packaging>
+
+  <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <includes><include>feature.xml</include></includes>
+      </resource>
+    </resources>
+  </build>
+</project>
